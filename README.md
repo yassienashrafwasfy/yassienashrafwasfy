@@ -2,20 +2,21 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-    <img src="assets/banner-dark.svg" width="100%" alt="Yassien Wasfy. I fix and ship models, from Keras to vLLM.">
+    <img src="assets/banner-dark.svg" width="100%" alt="Yassien Wasfy, AI geek. SSS: I make models smaller, speedy and smarter.">
   </picture>
 </p>
 
 ```python
-from yassien import Engineer
+from yassien import AIGeek
 
-me = Engineer(city="Cairo", works_on=["Keras", "ONNX", "vLLM", "FastAPI"])
-me.ask("What do you do?")
-# I port models into Keras, fix the serving stack under them (vLLM, ONNX,
-# OpenVINO), and ship the result as FastAPI services that run in production.
+me = AIGeek(city="Cairo", mission="SSS")
+me.ask("What is SSS?")
+# Smaller: quantize, prune and distill models until they fit cheap hardware.
+# Speedy:  write kernels and fix the serving stack (vLLM, ONNX, OpenVINO).
+# Smarter: fine-tune and evaluate them on real tasks, Arabic first.
 ```
 
-AI engineer from Cairo working where models meet systems: architectures, speed, and production backends. Code merged into [Google's KerasHub](https://github.com/keras-team/keras-hub), [ONNX](https://github.com/onnx/onnx), [vLLM](https://github.com/vllm-project/vllm) and [Keras OpenVINO](https://github.com/keras-team/keras-openvino).
+AI geek from Cairo who loves making models **SSS**: **S**maller, **S**peedy and **S**marter. I work where models meet systems: architectures, kernels, serving and production backends. Code merged into [Google's KerasHub](https://github.com/keras-team/keras-hub), [ONNX](https://github.com/onnx/onnx), [vLLM](https://github.com/vllm-project/vllm) and [Keras OpenVINO](https://github.com/keras-team/keras-openvino).
 
 - 📖 Reading *Designing Data-Intensive Applications*, *Fluent Python*, *Fundamentals of Software Engineering*
 - 💬 Open to junior AI and Python backend roles in Cairo, and to freelance work
@@ -35,7 +36,9 @@ Pull requests I got merged into the libraries I use. Each tile opens its pull re
   <a href="https://github.com/vllm-project/vllm/pull/66289"><img src="assets/tiles/vllm-triton.svg" width="32%" alt="vLLM T4 fix with a Triton kernel, merged November 2026"></a>
   <a href="https://github.com/onnx/onnx/pull/8266"><img src="assets/tiles/onnx-geglu.svg" width="32%" alt="ONNX GeGLU operator at opset 29, merged November 2026"></a>
   <a href="https://github.com/keras-team/keras-openvino/pull/66"><img src="assets/tiles/openvino-topk.svg" width="32%" alt="OpenVINO top_k fix for bfloat16, merged November 2026"></a>
-  <a href="https://github.com/keras-team/keras-hub/pull/3186"><img src="assets/tiles/qwen3-vl.svg" width="32%" alt="Qwen3-VL for KerasHub, in review"></a>
+  <a href="https://github.com/keras-team/keras-hub/pull/3186"><img src="assets/tiles/qwen3-vl.svg" width="32%" alt="Qwen3-VL for KerasHub, merged November 2026"></a>
+  <a href="https://github.com/vllm-project/vllm/pull/71707"><img src="assets/tiles/vllm-sirocco.svg" width="32%" alt="Sirocco-ASR-v1 support in vLLM, merged December 2026"></a>
+  <a href="https://github.com/vllm-project/vllm/pull/72256"><img src="assets/tiles/vllm-beam.svg" width="32%" alt="vLLM beam search early stopping, in review"></a>
 </p>
 
 - **BLIP-2** ([#2699](https://github.com/keras-team/keras-hub/pull/2699)): a vision-language model with weight-conversion scripts and numerical-parity tests against OPT-2.7B/6.7B and Flan-T5-XL/XXL checkpoints (5.0K lines, 32 files).
@@ -43,30 +46,36 @@ Pull requests I got merged into the libraries I use. Each tile opens its pull re
 - **vLLM** ([#66289](https://github.com/vllm-project/vllm/pull/66289), bug [#66288](https://github.com/vllm-project/vllm/issues/66288)): Qwen3.5 compiled GPU kernels at startup and could fail to build on T4 GPUs. The fix uses a Triton kernel on GPUs older than SM80, so nothing needs compiling.
 - **ONNX** ([#8266](https://github.com/onnx/onnx/pull/8266)): added GeGLU as a function operator at opset 29.
 - **Keras OpenVINO** ([#66](https://github.com/keras-team/keras-openvino/pull/66)): fixed `top_k` on bfloat16 inputs, which was breaking KerasHub's OpenVINO CI.
-- **In review:** Qwen3-VL for KerasHub ([#3186](https://github.com/keras-team/keras-hub/pull/3186), 33 files), shared model-test helpers that remove duplicated tests ([#3184](https://github.com/keras-team/keras-hub/pull/3184)), and a 2D multi-organ segmentation example with TransUNet for keras.io ([#2361](https://github.com/keras-team/keras-io/pull/2361)).
-- Filed 21 issues across Keras, KerasHub, keras-io, JAX and vLLM; maintainers fixed 4 of my 6 bug reports in Keras, KerasHub and JAX.
+- **Qwen3-VL for KerasHub** ([#3186](https://github.com/keras-team/keras-hub/pull/3186)): the dense vision-language backbone, causal LM and Hugging Face converter (9.6K lines, 33 files).
+- **vLLM Sirocco-ASR** ([#71707](https://github.com/vllm-project/vllm/pull/71707), issue [#71706](https://github.com/vllm-project/vllm/issues/71706)): vLLM now loads the original Sirocco-ASR-v1 checkpoint directly, mapping its Transformers weights onto the Cohere ASR model and dropping the unused CTC head, so no converted branch is needed.
+- **In review:** opt-in early stopping for vLLM beam search, which stops expanding beams once enough have finished ([#72256](https://github.com/vllm-project/vllm/pull/72256)); shared model-test helpers that remove duplicated tests ([#3184](https://github.com/keras-team/keras-hub/pull/3184)); retries for transient Kaggle preset downloads ([#3331](https://github.com/keras-team/keras-hub/pull/3331)); and a 2D multi-organ segmentation example with TransUNet for keras.io ([#2361](https://github.com/keras-team/keras-io/pull/2361)).
+- Filed 24 issues across Keras, KerasHub, keras-io, JAX and vLLM; maintainers fixed 4 of my 6 bug reports in Keras, KerasHub and JAX.
 
 ## 🛠️ Projects
 
 <p align="center">
   <a href="https://github.com/yassienashrafwasfy/PII-Masking-System"><img src="assets/tiles/pii-masking.svg" width="32%" alt="PII Masking System, FastAPI, GLiNER, XLM-R"></a>
   <a href="https://github.com/yassienashrafwasfy/hadith-search"><img src="assets/tiles/hadith-search.svg" width="32%" alt="Hadith Search, pgvector, LangGraph"></a>
+  <a href="https://github.com/yassienashrafwasfy/bugscout"><img src="assets/tiles/bugscout.svg" width="32%" alt="BugScout, MCP server for AI bug hunting"></a>
+  <a href="https://github.com/yassienashrafwasfy/freeflow"><img src="assets/tiles/freeflow.svg" width="32%" alt="FreeFlow, self-hosted image labeling"></a>
   <a href="https://huggingface.co/masterofaudio2077"><img src="assets/tiles/hf-models.svg" width="32%" alt="Hugging Face models and datasets"></a>
 </p>
 
 - **[PII Masking System](https://github.com/yassienashrafwasfy/PII-Masking-System):** masks personal data in PDF, text, CSV and JSON. One gateway routes each request to a private per-team model service (XLM-RoBERTa, GLiNER, MedRoBERTa) that runs a shared detection and redaction pipeline, then returns masked files with consistent fake replacements. Comes with an evaluation leaderboard, CI/CD and VPS deployment.
 - **[AI-powered Hadith Search](https://github.com/yassienashrafwasfy/hadith-search):** full-stack Arabic search over the six hadith books with FastAPI, PostgreSQL, pgvector, React, TypeScript and LangGraph. Hybrid BM25 + vector search with rank fusion, spelling suggestions and a reranker; the embedding model is shrunk and served with ONNX Runtime. 84 of the 121 commits are mine.
+- **[BugScout](https://github.com/yassienashrafwasfy/bugscout):** an MCP server that lets Claude Code or Codex hunt bugs in Python code and REST APIs. Target code runs in a locked-down Docker sandbox; Postgres keeps an asset graph and exploration tree so the agent doesn't repeat itself; failures are re-run before they count, so flaky tests aren't reported as bugs. 47 tools covering static analysis, property tests, security probes and performance regressions.
+- **[FreeFlow](https://github.com/yassienashrafwasfy/freeflow):** self-hosted image labeling with frozen, reproducible dataset versions and COCO / YOLO / VOC import and export. FastAPI, PostgreSQL, MinIO and a React canvas labeler, with an optional Rust (PyO3) accelerator for the VOC and COCO hot paths.
 - **[Models and datasets on Hugging Face](https://huggingface.co/masterofaudio2077):** [FADA](https://huggingface.co/masterofaudio2077/Fada_ar_embedding), an Arabic embedding model (similarity score 48.5 → 69.1, ahead of multilingual-e5-small); an [Arabizi to Arabic converter](https://huggingface.co/masterofaudio2077/byt5-small-arabizi-word); an [Arabic book OCR model](https://huggingface.co/masterofaudio2077/arabic-nougat-base-books-ocr) (0.9% character error rate); an [Egyptian Arabic text-to-speech model](https://huggingface.co/masterofaudio2077/voicetut-egyptian-tashkeel) fine-tuned on 59 hours of voweled speech; and labelled Egyptian Arabic datasets such as [2,466 PII call scripts](https://huggingface.co/datasets/masterofaudio2077/egyptian-pii-call-scripts).
 
 ## 📈 In numbers
 
 <p align="center">
-  <a href="https://huggingface.co/masterofaudio2077"><img src="assets/tiles/stat-hf.svg" width="32%" alt="9.5K all-time downloads across 46 Hugging Face models and datasets"></a>
-  <a href="https://kaggle.com/yassienwasfy"><img src="assets/tiles/stat-kaggle.svg" width="32%" alt="827 forks on Kaggle, 16 models, 117 upvotes"></a>
-  <a href="https://github.com/yassienashrafwasfy"><img src="assets/tiles/stat-oss.svg" width="32%" alt="5 merged pull requests in Keras, ONNX, vLLM and OpenVINO"></a>
+  <a href="https://huggingface.co/masterofaudio2077"><img src="assets/tiles/stat-hf.svg" width="32%" alt="18.6K all-time downloads across 61 Hugging Face models and datasets"></a>
+  <a href="https://kaggle.com/yassienwasfy"><img src="assets/tiles/stat-kaggle.svg" width="32%" alt="921 forks on Kaggle, 16 models, 119 upvotes"></a>
+  <a href="https://github.com/yassienashrafwasfy"><img src="assets/tiles/stat-oss.svg" width="32%" alt="7 merged pull requests in Keras, ONNX, vLLM and OpenVINO"></a>
 </p>
 
-<sub>Hugging Face counts are all-time downloads from the Hub API on 19 Nov 2026. Kaggle figures are from my Kaggle profile.</sub>
+<sub>Hugging Face counts are all-time downloads from the Hub API on 7 Dec 2026. Kaggle figures are from my Kaggle profile.</sub>
 
 ## 💼 Experience
 
