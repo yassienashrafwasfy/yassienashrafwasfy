@@ -56,7 +56,8 @@ Pull requests I got merged into the libraries I use. Each tile opens its pull re
   - **ONNX Runtime:** native CPU and CUDA kernels for `GroupNormalization`-21, so a Stable Diffusion VAE decoder stays at 170 nodes instead of being inlined to 1,160 ([#34507](https://github.com/microsoft/onnxruntime/pull/34507)).
   - **vLLM beam search:** opt-in early stopping once enough beams have finished ([#72256](https://github.com/vllm-project/vllm/pull/72256)), and a fix for grammar-terminated beams being returned twice ([#73450](https://github.com/vllm-project/vllm/pull/73450)).
   - **keras.io:** a 2D multi-organ segmentation example with TransUNet ([#2361](https://github.com/keras-team/keras-io/pull/2361)).
-- Filed 24 issues across Keras, KerasHub, keras-io, JAX and vLLM; maintainers fixed 4 of my 6 bug reports in Keras, KerasHub and JAX.
+- **[Keras model ports on Kaggle](https://www.kaggle.com/yassienwasfy/models)** (18 models): Stable Diffusion 1.4, 2.1 and 2.1 Base, BLIP-2 (OPT-2.7B, OPT-6.7B, Flan-T5-XL, Flan-T5-XXL), InstructBLIP Vicuna-7B, Qwen3-VL, TinyCLIP, MobileCLIP-B, DC-AE, TAESD, CNN14 (PANNs), a compressed BK-SDM-Tiny, plus Arabic book OCR and PII masking models.
+- Filed 24 issues across Keras, KerasHub, keras-io, JAX, vLLM and Keras OpenVINO. Maintainers merged fixes for 5 of my bug reports in KerasHub and keras-io, and I fixed 2 more myself (vLLM and Keras OpenVINO, above).
 
 ## 🛠️ Projects
 
