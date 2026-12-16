@@ -16,7 +16,7 @@ me.ask("What is SSS?")
 # Smarter: fine-tune and evaluate them on real tasks, Arabic first.
 ```
 
-AI geek from Cairo who loves making models **SSS**: **S**maller, **S**peedy and **S**marter. I work where models meet systems: architectures, kernels, serving and production backends. Code merged into [Google's KerasHub](https://github.com/keras-team/keras-hub), [ONNX](https://github.com/onnx/onnx), [vLLM](https://github.com/vllm-project/vllm) and [Keras OpenVINO](https://github.com/keras-team/keras-openvino).
+AI geek from Cairo who loves making models **SSS**: **S**maller, **S**peedy and **S**marter. I work where models meet systems: architectures, kernels, serving and production backends. Code merged into [Google's KerasHub](https://github.com/keras-team/keras-hub), [ONNX](https://github.com/onnx/onnx), [vLLM](https://github.com/vllm-project/vllm), [Keras OpenVINO](https://github.com/keras-team/keras-openvino) and [Pipecat](https://github.com/pipecat-ai/docs).
 
 - 📖 Reading *Designing Data-Intensive Applications*, *Fluent Python*, *Fundamentals of Software Engineering*
 - 💬 Open to junior AI and Python backend roles in Cairo, and to freelance work
@@ -38,6 +38,7 @@ Pull requests I got merged into the libraries I use. Each tile opens its pull re
   <a href="https://github.com/keras-team/keras-openvino/pull/66"><img src="assets/tiles/openvino-topk.svg" width="32%" alt="OpenVINO top_k fix for bfloat16, merged November 2026"></a>
   <a href="https://github.com/keras-team/keras-hub/pull/3186"><img src="assets/tiles/qwen3-vl.svg" width="32%" alt="Qwen3-VL for KerasHub, merged November 2026"></a>
   <a href="https://github.com/vllm-project/vllm/pull/71707"><img src="assets/tiles/vllm-sirocco.svg" width="32%" alt="Sirocco-ASR-v1 support in vLLM, merged December 2026"></a>
+  <a href="https://github.com/keras-team/keras-hub/pull/3184"><img src="assets/tiles/keras-hub-tests.svg" width="32%" alt="Shared generate and early stopping test helpers, KerasHub, merged December 2026"></a>
   <a href="https://github.com/vllm-project/vllm/pull/72256"><img src="assets/tiles/vllm-beam.svg" width="32%" alt="vLLM beam search early stopping, in review"></a>
 </p>
 
@@ -48,7 +49,13 @@ Pull requests I got merged into the libraries I use. Each tile opens its pull re
 - **Keras OpenVINO** ([#66](https://github.com/keras-team/keras-openvino/pull/66)): fixed `top_k` on bfloat16 inputs, which was breaking KerasHub's OpenVINO CI.
 - **Qwen3-VL for KerasHub** ([#3186](https://github.com/keras-team/keras-hub/pull/3186)): the dense vision-language backbone, causal LM and Hugging Face converter (9.6K lines, 33 files).
 - **vLLM Sirocco-ASR** ([#71707](https://github.com/vllm-project/vllm/pull/71707), issue [#71706](https://github.com/vllm-project/vllm/issues/71706)): vLLM now loads the original Sirocco-ASR-v1 checkpoint directly, mapping its Transformers weights onto the Cohere ASR model and dropping the unused CTC head, so no converted branch is needed.
-- **In review:** opt-in early stopping for vLLM beam search, which stops expanding beams once enough have finished ([#72256](https://github.com/vllm-project/vllm/pull/72256)); shared model-test helpers that remove duplicated tests ([#3184](https://github.com/keras-team/keras-hub/pull/3184)); retries for transient Kaggle preset downloads ([#3331](https://github.com/keras-team/keras-hub/pull/3331)); and a 2D multi-organ segmentation example with TransUNet for keras.io ([#2361](https://github.com/keras-team/keras-io/pull/2361)).
+- **KerasHub test helpers** ([#3184](https://github.com/keras-team/keras-hub/pull/3184), issue [#3185](https://github.com/keras-team/keras-hub/issues/3185)): shared `generate` and early-stopping helpers in the base `TestCase`, replacing tests that were copy-pasted across models.
+- **Pipecat docs** ([#2008](https://github.com/pipecat-ai/docs/pull/2008)): listed my [pipecat-zonos3](https://github.com/yassienashrafwasfy/pipecat-zonos3) package as a community text-to-speech integration, with its own service page.
+- **In review:**
+  - **vLLM-Omni:** ZONOS3-Mini text-to-speech served through the OpenAI-compatible `/v1/audio/speech` endpoint, as a two-stage talker + codec pipeline ([#12159](https://github.com/vllm-project/vllm-omni/pull/12159)).
+  - **ONNX Runtime:** native CPU and CUDA kernels for `GroupNormalization`-21, so a Stable Diffusion VAE decoder stays at 170 nodes instead of being inlined to 1,160 ([#34507](https://github.com/microsoft/onnxruntime/pull/34507)).
+  - **vLLM beam search:** opt-in early stopping once enough beams have finished ([#72256](https://github.com/vllm-project/vllm/pull/72256)), and a fix for grammar-terminated beams being returned twice ([#73450](https://github.com/vllm-project/vllm/pull/73450)).
+  - **keras.io:** a 2D multi-organ segmentation example with TransUNet ([#2361](https://github.com/keras-team/keras-io/pull/2361)).
 - Filed 24 issues across Keras, KerasHub, keras-io, JAX and vLLM; maintainers fixed 4 of my 6 bug reports in Keras, KerasHub and JAX.
 
 ## 🛠️ Projects
@@ -58,6 +65,7 @@ Pull requests I got merged into the libraries I use. Each tile opens its pull re
   <a href="https://github.com/yassienashrafwasfy/hadith-search"><img src="assets/tiles/hadith-search.svg" width="32%" alt="Hadith Search, pgvector, LangGraph"></a>
   <a href="https://github.com/yassienashrafwasfy/bugscout"><img src="assets/tiles/bugscout.svg" width="32%" alt="BugScout, MCP server for AI bug hunting"></a>
   <a href="https://github.com/yassienashrafwasfy/freeflow"><img src="assets/tiles/freeflow.svg" width="32%" alt="FreeFlow, self-hosted image labeling"></a>
+  <a href="https://github.com/yassienashrafwasfy/pipecat-zonos3"><img src="assets/tiles/pipecat-zonos3.svg" width="32%" alt="pipecat-zonos3, streaming ZONOS3-Mini text-to-speech for Pipecat"></a>
   <a href="https://huggingface.co/masterofaudio2077"><img src="assets/tiles/hf-models.svg" width="32%" alt="Hugging Face models and datasets"></a>
 </p>
 
@@ -65,17 +73,18 @@ Pull requests I got merged into the libraries I use. Each tile opens its pull re
 - **[AI-powered Hadith Search](https://github.com/yassienashrafwasfy/hadith-search):** full-stack Arabic search over the six hadith books with FastAPI, PostgreSQL, pgvector, React, TypeScript and LangGraph. Hybrid BM25 + vector search with rank fusion, spelling suggestions and a reranker; the embedding model is shrunk and served with ONNX Runtime. 84 of the 121 commits are mine.
 - **[BugScout](https://github.com/yassienashrafwasfy/bugscout):** an MCP server that lets Claude Code or Codex hunt bugs in Python code and REST APIs. Target code runs in a locked-down Docker sandbox; Postgres keeps an asset graph and exploration tree so the agent doesn't repeat itself; failures are re-run before they count, so flaky tests aren't reported as bugs. 47 tools covering static analysis, property tests, security probes and performance regressions.
 - **[FreeFlow](https://github.com/yassienashrafwasfy/freeflow):** self-hosted image labeling with frozen, reproducible dataset versions and COCO / YOLO / VOC import and export. FastAPI, PostgreSQL, MinIO and a React canvas labeler, with an optional Rust (PyO3) accelerator for the VOC and COCO hot paths.
-- **[Models and datasets on Hugging Face](https://huggingface.co/masterofaudio2077):** [FADA](https://huggingface.co/masterofaudio2077/Fada_ar_embedding), an Arabic embedding model (similarity score 48.5 → 69.1, ahead of multilingual-e5-small); an [Arabizi to Arabic converter](https://huggingface.co/masterofaudio2077/byt5-small-arabizi-word); an [Arabic book OCR model](https://huggingface.co/masterofaudio2077/arabic-nougat-base-books-ocr) (0.9% character error rate); an [Egyptian Arabic text-to-speech model](https://huggingface.co/masterofaudio2077/voicetut-egyptian-tashkeel) fine-tuned on 59 hours of voweled speech; and labelled Egyptian Arabic datasets such as [2,466 PII call scripts](https://huggingface.co/datasets/masterofaudio2077/egyptian-pii-call-scripts).
+- **[pipecat-zonos3](https://github.com/yassienashrafwasfy/pipecat-zonos3):** streams speech from Zyphra's multilingual ZONOS3-Mini into [Pipecat](https://github.com/pipecat-ai/pipecat) voice-agent pipelines. Works with Zyphra's ggml, CUDA sgl and Apple Silicon mlx servers, or runs the model in-process; reports time-to-first-byte metrics. Published on [PyPI](https://pypi.org/project/pipecat-zonos3/) and listed in the official Pipecat docs.
+- **[Models and datasets on Hugging Face](https://huggingface.co/masterofaudio2077):** [FADA](https://huggingface.co/masterofaudio2077/Fada_ar_embedding), an Arabic embedding model (similarity score 48.5 → 69.1, ahead of multilingual-e5-small); an [Arabizi to Arabic converter](https://huggingface.co/masterofaudio2077/byt5-small-arabizi-word); an [Arabic book OCR model](https://huggingface.co/masterofaudio2077/arabic-nougat-base-books-ocr) (0.9% character error rate); an [Egyptian Arabic text-to-speech model](https://huggingface.co/masterofaudio2077/voicetut-egyptian-tashkeel) fine-tuned on 59 hours of voweled speech; labelled Egyptian Arabic datasets such as [2,466 PII call scripts](https://huggingface.co/datasets/masterofaudio2077/egyptian-pii-call-scripts); and Egyptian Arabic speech corpora for ASR and TTS, including [EGY_Speech (1,778 hours)](https://huggingface.co/datasets/masterofaudio2077/EGY_Speech_1778_hours), its [VAD-segmented clips](https://huggingface.co/datasets/masterofaudio2077/EGY_Speech_pulse_stage1) (3.8K downloads) and [Egyptian podcasts for TTS](https://huggingface.co/datasets/masterofaudio2077/egyptian-podcasts-tts) (3.1K downloads).
 
 ## 📈 In numbers
 
 <p align="center">
-  <a href="https://huggingface.co/masterofaudio2077"><img src="assets/tiles/stat-hf.svg" width="32%" alt="18.6K all-time downloads across 61 Hugging Face models and datasets"></a>
-  <a href="https://kaggle.com/yassienwasfy"><img src="assets/tiles/stat-kaggle.svg" width="32%" alt="921 forks on Kaggle, 16 models, 119 upvotes"></a>
-  <a href="https://github.com/yassienashrafwasfy"><img src="assets/tiles/stat-oss.svg" width="32%" alt="7 merged pull requests in Keras, ONNX, vLLM and OpenVINO"></a>
+  <a href="https://huggingface.co/masterofaudio2077"><img src="assets/tiles/stat-hf.svg" width="32%" alt="31.3K all-time downloads across 67 Hugging Face models and datasets"></a>
+  <a href="https://kaggle.com/yassienwasfy"><img src="assets/tiles/stat-kaggle.svg" width="32%" alt="921 forks on Kaggle, 18 models, 119 upvotes"></a>
+  <a href="https://github.com/yassienashrafwasfy"><img src="assets/tiles/stat-oss.svg" width="32%" alt="9 merged pull requests in Keras, ONNX, vLLM, OpenVINO and Pipecat"></a>
 </p>
 
-<sub>Hugging Face counts are all-time downloads from the Hub API on 7 Dec 2026. Kaggle figures are from my Kaggle profile.</sub>
+<sub>Hugging Face counts are all-time downloads from the Hub API on 16 Dec 2026. Kaggle figures are from my Kaggle profile.</sub>
 
 ## 💼 Experience
 
