@@ -58,12 +58,14 @@ Pull requests to the libraries I use, merged unless marked in review. Each tile 
 - **Qwen3-VL for KerasHub** ([#3186](https://github.com/keras-team/keras-hub/pull/3186)): the dense vision-language backbone, causal LM and Hugging Face converter (9.6K lines, 33 files).
 - **vLLM Sirocco-ASR** ([#71707](https://github.com/vllm-project/vllm/pull/71707), issue [#71706](https://github.com/vllm-project/vllm/issues/71706)): vLLM now loads the original Sirocco-ASR-v1 checkpoint directly, mapping its Transformers weights onto the Cohere ASR model and dropping the unused CTC head, so no converted branch is needed.
 - **KerasHub test helpers** ([#3184](https://github.com/keras-team/keras-hub/pull/3184), issue [#3185](https://github.com/keras-team/keras-hub/issues/3185)): shared `generate` and early-stopping helpers in the base `TestCase`, replacing tests that were copy-pasted across models.
-- **Pipecat docs** ([#2008](https://github.com/pipecat-ai/docs/pull/2008)): listed my [pipecat-zonos3](https://github.com/yassienashrafwasfy/pipecat-zonos3) package as a community text-to-speech integration, with its own service page.
+- **Pipecat docs** ([#2008](https://github.com/pipecat-ai/docs/pull/2008), [#2073](https://github.com/pipecat-ai/docs/pull/2073)): listed my [pipecat-zonos3](https://github.com/yassienashrafwasfy/pipecat-zonos3) package as a community text-to-speech integration, with its own service page.
 - **In review:**
+  - **TorchTPU:** `torch.erfc` on Google's PyTorch backend for TPUs, tested on a TPU v5e ([#7901](https://github.com/google-pytorch/torch_tpu/pull/7901)).
+  - **KerasHub:** the GLM-OCR model ([#3396](https://github.com/keras-team/keras-hub/pull/3396)).
   - **vLLM-Omni:** ZONOS3-Mini text-to-speech served through the OpenAI-compatible `/v1/audio/speech` endpoint, as a two-stage talker + codec pipeline ([#12159](https://github.com/vllm-project/vllm-omni/pull/12159)).
   - **ONNX Runtime:** native CPU and CUDA kernels for `GroupNormalization`-21, so a Stable Diffusion VAE decoder stays at 170 nodes instead of being inlined to 1,160 ([#34507](https://github.com/microsoft/onnxruntime/pull/34507)).
   - **keras.io:** a 2D multi-organ segmentation example with TransUNet ([#2361](https://github.com/keras-team/keras-io/pull/2361)).
-- **vLLM beam search prototype** ([#72256](https://github.com/vllm-project/vllm/pull/72256), [#73450](https://github.com/vllm-project/vllm/pull/73450), both closed): opt-in early stopping once enough beams have finished, which took a Qwen3.5-2B beam search run from 1,018 s to 18 s, and a fix for grammar-terminated beams being returned twice.
+- **vLLM beam search prototype** ([#72256](https://github.com/vllm-project/vllm/pull/72256), [#73450](https://github.com/vllm-project/vllm/pull/73450)): opt-in early stopping once enough beams have finished, which took a Qwen3.5-2B beam search run from 1,018 s to 18 s, and a fix for grammar-terminated beams being returned twice.
 - **[Keras model ports on Kaggle](https://www.kaggle.com/yassienwasfy/models)** (18 models): Stable Diffusion 1.4, 2.1 and 2.1 Base, BLIP-2 (OPT-2.7B, OPT-6.7B, Flan-T5-XL, Flan-T5-XXL), InstructBLIP Vicuna-7B, Qwen3-VL, TinyCLIP, MobileCLIP-B, DC-AE, TAESD, CNN14 (PANNs), a compressed BK-SDM-Tiny, plus Arabic book OCR and PII masking models.
 - Filed 24 issues across Keras, KerasHub, keras-io, JAX, vLLM and Keras OpenVINO. Maintainers merged fixes for 5 of my bug reports in KerasHub and keras-io, and I fixed 2 more myself (vLLM and Keras OpenVINO, above).
 
@@ -81,7 +83,7 @@ Pull requests to the libraries I use, merged unless marked in review. Each tile 
 </p>
 
 - **PII Masking System:** finds and masks personal data in PDF, text, CSV and JSON files.
-- **Hadith Search:** hybrid Arabic search over the six hadith books. 84 of the 121 commits are mine.
+- **Hadith Search:** hybrid Arabic search over the six hadith books.
 - **BugScout:** 47 MCP tools that let coding agents hunt bugs inside a Docker sandbox.
 - **FreeFlow:** self-hosted image labeling with reproducible dataset versions.
 - **pipecat-zonos3:** streaming multilingual speech for voice agents, on PyPI and in the official Pipecat docs.
@@ -91,7 +93,7 @@ Pull requests to the libraries I use, merged unless marked in review. Each tile 
 <summary><b>How each project works</b></summary>
 
 - **[PII Masking System](https://github.com/yassienashrafwasfy/PII-Masking-System):** masks personal data in PDF, text, CSV and JSON. One gateway routes each request to a private per-team model service (XLM-RoBERTa, GLiNER, MedRoBERTa) that runs a shared detection and redaction pipeline, then returns masked files with consistent fake replacements. Comes with an evaluation leaderboard, CI/CD and VPS deployment.
-- **[AI-powered Hadith Search](https://github.com/yassienashrafwasfy/hadith-search):** full-stack Arabic search over the six hadith books with FastAPI, PostgreSQL, pgvector, React, TypeScript and LangGraph. Hybrid BM25 + vector search with rank fusion, spelling suggestions and a reranker; the embedding model is shrunk and served with ONNX Runtime. 84 of the 121 commits are mine.
+- **[AI-powered Hadith Search](https://github.com/yassienashrafwasfy/hadith-search):** full-stack Arabic search over the six hadith books with FastAPI, PostgreSQL, pgvector, React, TypeScript and LangGraph. Hybrid BM25 + vector search with rank fusion, spelling suggestions and a reranker; the embedding model is shrunk and served with ONNX Runtime.
 - **[BugScout](https://github.com/yassienashrafwasfy/bugscout):** an MCP server that lets Claude Code or Codex hunt bugs in Python code and REST APIs. Target code runs in a locked-down Docker sandbox; Postgres keeps an asset graph and exploration tree so the agent doesn't repeat itself; failures are re-run before they count, so flaky tests aren't reported as bugs. 47 tools covering static analysis, property tests, security probes and performance regressions.
 - **[FreeFlow](https://github.com/yassienashrafwasfy/freeflow):** self-hosted image labeling with frozen, reproducible dataset versions and COCO / YOLO / VOC import and export. FastAPI, PostgreSQL, MinIO and a React canvas labeler, with an optional Rust (PyO3) accelerator for the VOC and COCO hot paths.
 - **[pipecat-zonos3](https://github.com/yassienashrafwasfy/pipecat-zonos3):** streams speech from Zyphra's multilingual ZONOS3-Mini into [Pipecat](https://github.com/pipecat-ai/pipecat) voice-agent pipelines. Works with Zyphra's ggml, CUDA sgl and Apple Silicon mlx servers, or runs the model in-process; reports time-to-first-byte metrics. Published on [PyPI](https://pypi.org/project/pipecat-zonos3/) and listed in the official Pipecat docs.
@@ -104,7 +106,7 @@ Pull requests to the libraries I use, merged unless marked in review. Each tile 
 <p align="center">
   <a href="https://huggingface.co/masterofaudio2077"><img src="assets/tiles/stat-hf.svg" width="32%" alt="31.3K all-time downloads across 67 Hugging Face models and datasets"></a>
   <a href="https://kaggle.com/yassienwasfy"><img src="assets/tiles/stat-kaggle.svg" width="32%" alt="921 forks on Kaggle, 18 models, 119 upvotes"></a>
-  <a href="https://github.com/yassienashrafwasfy"><img src="assets/tiles/stat-oss.svg" width="32%" alt="9 merged pull requests in Keras, ONNX, vLLM, OpenVINO and Pipecat"></a>
+  <a href="https://github.com/yassienashrafwasfy"><img src="assets/tiles/stat-oss.svg" width="32%" alt="10 merged pull requests in Keras, ONNX, vLLM, OpenVINO and Pipecat"></a>
 </p>
 
 <sub>Hugging Face counts are all-time downloads from the Hub API on 16 Dec 2026. Kaggle figures are from my Kaggle profile.</sub>
