@@ -28,7 +28,7 @@ I work where models meet systems: architectures, kernels, serving and production
 
 ## 🧩 Open source
 
-Pull requests to the libraries I use, merged unless marked in review. Each tile opens its pull request.
+Pull requests to the libraries I use. Each tile opens its pull request.
 
 <p align="center">
   <a href="https://github.com/keras-team/keras-hub/pull/2699"><img src="assets/tiles/blip2.svg" width="32%" alt="BLIP-2, vision and text, KerasHub, merged July 2026"></a>
