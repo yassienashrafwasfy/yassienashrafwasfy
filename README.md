@@ -104,8 +104,8 @@ Pull requests to the libraries I use. Each tile opens its pull request.
 ## 📈 In numbers
 
 <p align="center">
-  <a href="https://huggingface.co/masterofaudio2077"><img src="assets/tiles/stat-hf.svg" width="32%" alt="71.8K all-time downloads across 69 Hugging Face models and datasets"></a>
-  <a href="https://kaggle.com/yassienwasfy"><img src="assets/tiles/stat-kaggle.svg" width="32%" alt="1,000 forks on Kaggle, 18 models, 119 upvotes"></a>
+  <a href="https://huggingface.co/masterofaudio2077"><img src="assets/tiles/stat-hf-2026-12-30.svg" width="32%" alt="71.8K all-time downloads across 69 Hugging Face models and datasets"></a>
+  <a href="https://kaggle.com/yassienwasfy"><img src="assets/tiles/stat-kaggle-2026-12-30.svg" width="32%" alt="1,000 forks on Kaggle, 18 models, 119 upvotes"></a>
   <a href="https://github.com/yassienashrafwasfy"><img src="assets/tiles/stat-oss.svg" width="32%" alt="10 merged pull requests in Keras, ONNX, vLLM, OpenVINO and Pipecat"></a>
 </p>
 
